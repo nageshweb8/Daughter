@@ -6,10 +6,26 @@ import App from './App';
 import { AppProvider } from './context/AppContext';
 import './index.css';
 
-if ('serviceWorker' in navigator) {
+const clearDevOfflineArtifacts = async () => {
+  if ('serviceWorker' in navigator) {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(registrations.map((registration) => registration.unregister()));
+  }
+
+  if ('caches' in window) {
+    const cacheKeys = await window.caches.keys();
+    await Promise.all(cacheKeys.map((cacheKey) => window.caches.delete(cacheKey)));
+  }
+};
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
+}
+
+if (import.meta.env.DEV) {
+  clearDevOfflineArtifacts().catch(() => {});
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(

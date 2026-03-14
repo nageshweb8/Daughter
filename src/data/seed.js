@@ -147,14 +147,14 @@ const phase3 = [
 ];
 
 const mockDays = [
-  { dayId: 6, examName: 'JEE Mock 1' },
-  { dayId: 12, examName: 'JEE Mock 2' },
-  { dayId: 15, examName: 'JEE Mock 3' },
-  { dayId: 16, examName: 'JEE Mock 4' },
-  { dayId: 17, examName: 'JEE Mock 5' },
-  { dayId: 18, examName: 'JEE Mock 6' },
-  { dayId: 28, examName: 'BITSAT Mock' },
-  { dayId: 43, examName: 'EAPCET Mock' },
+  { dayId: 6, examName: 'JEE Mock 1', questionBankKey: 'jee_mock_1' },
+  { dayId: 12, examName: 'JEE Mock 2', questionBankKey: 'jee_mock_2' },
+  { dayId: 15, examName: 'JEE Mock 3', questionBankKey: 'jee_mock_3' },
+  { dayId: 16, examName: 'JEE Mock 4', questionBankKey: 'jee_mock_4' },
+  { dayId: 17, examName: 'JEE Mock 5', questionBankKey: 'jee_mock_5' },
+  { dayId: 18, examName: 'JEE Mock 6', questionBankKey: 'jee_mock_6' },
+  { dayId: 28, examName: 'BITSAT Mock', questionBankKey: 'bitsat_mock_1' },
+  { dayId: 43, examName: 'EAPCET Mock', questionBankKey: 'eapcet_mock_1' },
 ];
 
 const examLabels = {
@@ -206,11 +206,12 @@ const buildTopics = (startDate) =>
   }, {});
 
 const buildMocks = (startDate) =>
-  mockDays.map(({ dayId, examName }, index) => ({
+  mockDays.map(({ dayId, examName, questionBankKey }, index) => ({
     id: `mock-${index + 1}`,
     dayId,
     date: iso(addDays(startDate, dayId - 1)),
     examName,
+    questionBankKey,
     totalScore: '',
     maxScore: '',
     physics: '',
@@ -218,6 +219,9 @@ const buildMocks = (startDate) =>
     chemistry: '',
     percentile: '',
     timeTaken_mins: '',
+    accuracy: '',
+    questionsAttempted: '',
+    questionsSkipped: '',
     finishedPaper: false,
     mistakeType: 'Concept gap',
     subjectMistakes: {
@@ -238,11 +242,12 @@ export const createInitialState = (today = new Date()) => {
   ];
 
   return {
-    version: 1,
+    version: 2,
     studentName: '',
     startDate: iso(startDate),
     days,
     mocks: buildMocks(startDate),
+    mockAttempts: {},
     topics: buildTopics(startDate),
     ui: {
       celebratedMilestones: [],

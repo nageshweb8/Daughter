@@ -1,9 +1,11 @@
 import { Flame, Sparkles } from 'lucide-react';
 import DadNoteCard from '../components/DadNoteCard';
 import SlotCard from '../components/SlotCard';
+import TopicStudyGuide from '../components/TopicStudyGuide';
 import WinsCard from '../components/WinsCard';
 import { useAppContext } from '../context/AppContext';
 import { SUBJECTS } from '../data/seed';
+import { getTopicResource } from '../data/topicResources';
 import { formatFullDate } from '../utils/selectors';
 
 const countdownCopy = (days, label) => {
@@ -69,15 +71,29 @@ const DashboardPage = () => {
             <div className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Today’s focus</div>
             <h2 className="mt-3 text-2xl text-slate-800">{todayDay.subject_focus}</h2>
             <div className="mt-5 space-y-3">
-              {todayDay.slots.map((slot) => (
-                <div key={slot.id} className="rounded-[20px] bg-white p-4 shadow-sm">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{slot.period}</div>
-                  <div className="mt-2 text-base text-slate-800">{slot.topic}</div>
-                  <div className="mt-1 text-sm text-slate-500">
-                    {slot.subject} · {slot.duration_hrs} hrs
+              {todayDay.slots.map((slot) => {
+                const resource = getTopicResource(slot.topic, slot.subject);
+
+                return (
+                  <div key={slot.id} className="rounded-[20px] bg-white p-4 shadow-sm">
+                    <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{slot.period}</div>
+                    <div className="mt-2 text-base text-slate-800">{slot.topic}</div>
+                    <div className="mt-1 text-sm text-slate-500">
+                      {slot.subject} · {slot.duration_hrs} hrs
+                    </div>
+                    {resource ? (
+                      <a
+                        className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+                        href={resource.video.url}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        Study guide →
+                      </a>
+                    ) : null}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -164,6 +180,11 @@ const DashboardPage = () => {
                 <div className="mt-1 text-sm text-slate-500">
                   {topic.status === 'Not started' ? 'A fresh opportunity' : 'Worth another calm pass'}
                 </div>
+                <TopicStudyGuide
+                  subject={topic.subject}
+                  topicName={topic.name}
+                  variant="shortcut"
+                />
               </div>
             ))}
           </div>

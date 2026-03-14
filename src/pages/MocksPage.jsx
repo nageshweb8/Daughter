@@ -11,14 +11,15 @@ import {
   YAxis,
 } from 'recharts';
 import { Fragment, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { MISTAKE_TYPES, formatLongDate } from '../utils/selectors';
 
 const pieColors = {
   'Concept gap': '#60a5fa',
-  'Silly error': '#fb7185',
+  'Calculation mistake': '#c084fc',
   'Time pressure': '#f59e0b',
-  'Not covered': '#14b8a6',
+  'Careless mistake': '#fb7185',
 };
 
 const inputClass =
@@ -31,6 +32,7 @@ const deltaTone = (delta) =>
 
 const MocksPage = () => {
   const { state, mockTrendData, mistakeBreakdown, actions } = useAppContext();
+  const navigate = useNavigate();
   const [expandedMockId, setExpandedMockId] = useState(null);
 
   const deltaCards = useMemo(
@@ -64,33 +66,94 @@ const MocksPage = () => {
               </tr>
             </thead>
             <tbody>
-              {state.mocks.map((mock) => (
-                <Fragment key={mock.id}>
-                  <tr
-                    className="cursor-pointer border-t border-slate-100 bg-white/95 transition hover:bg-amber-50/40"
-                    onClick={() => setExpandedMockId((current) => (current === mock.id ? null : mock.id))}
-                  >
-                    <td className="px-4 py-4 font-medium text-slate-800">{mock.examName}</td>
-                    <td className="px-4 py-4 text-slate-500">{formatLongDate(mock.date)}</td>
-                    <td className="px-4 py-4 text-slate-700">
-                      {mock.totalScore ? `${mock.totalScore}${mock.maxScore ? ` / ${mock.maxScore}` : ''}` : 'Add score'}
-                    </td>
-                    <td className="px-4 py-4 text-slate-700">{mock.physics || '—'}</td>
-                    <td className="px-4 py-4 text-slate-700">{mock.maths || '—'}</td>
-                    <td className="px-4 py-4 text-slate-700">{mock.chemistry || '—'}</td>
-                    <td className="px-4 py-4 text-slate-700">{mock.percentile || '—'}</td>
-                    <td className="px-4 py-4 text-slate-700">{mock.timeTaken_mins ? `${mock.timeTaken_mins} min` : '—'}</td>
-                    <td className="px-4 py-4 text-slate-700">{mock.finishedPaper ? 'Yes' : 'Not yet'}</td>
-                    <td className="px-4 py-4 text-slate-700">{mock.mistakeType}</td>
-                    <td className="max-w-52 px-4 py-4 text-slate-500">
-                      {mock.keyMistakes ? `${mock.keyMistakes.slice(0, 52)}${mock.keyMistakes.length > 52 ? '...' : ''}` : 'Tap to add notes'}
-                    </td>
-                  </tr>
+              {state.mocks.map((mock) => {
+                const attempt = state.mockAttempts[mock.id];
+                const inProgress = Boolean(attempt && !attempt.submittedAt);
+                const hasReview = Boolean(attempt?.submittedAt);
+                const summary = attempt?.results;
 
-                  {expandedMockId === mock.id ? (
-                    <tr className="border-t border-slate-100 bg-slate-50/60">
-                      <td className="px-4 py-5" colSpan={11}>
-                        <div className="grid gap-4 xl:grid-cols-4">
+                return (
+                  <Fragment key={mock.id}>
+                    <tr
+                      className="cursor-pointer border-t border-slate-100 bg-white/95 transition hover:bg-amber-50/40"
+                      onClick={() => setExpandedMockId((current) => (current === mock.id ? null : mock.id))}
+                    >
+                      <td className="px-4 py-4 font-medium text-slate-800">{mock.examName}</td>
+                      <td className="px-4 py-4 text-slate-500">{formatLongDate(mock.date)}</td>
+                      <td className="px-4 py-4 text-slate-700">
+                        {mock.status === 'Taken' ? (
+                          `${mock.totalScore}${mock.maxScore ? ` / ${mock.maxScore}` : ''}`
+                        ) : (
+                          <button
+                            className="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              actions.startMockAttempt(mock.id, mock.questionBankKey);
+                              navigate(`/mocks/${mock.id}/take`);
+                            }}
+                            type="button"
+                          >
+                            {inProgress ? 'Resume mock →' : 'Start mock →'}
+                          </button>
+                        )}
+                      </td>
+                      <td className="px-4 py-4 text-slate-700">{mock.physics || '—'}</td>
+                      <td className="px-4 py-4 text-slate-700">{mock.maths || '—'}</td>
+                      <td className="px-4 py-4 text-slate-700">{mock.chemistry || '—'}</td>
+                      <td className="px-4 py-4 text-slate-700">{mock.percentile || '—'}</td>
+                      <td className="px-4 py-4 text-slate-700">
+                        {mock.timeTaken_mins ? `${mock.timeTaken_mins} min` : inProgress ? 'Running' : '—'}
+                      </td>
+                      <td className="px-4 py-4 text-slate-700">
+                        {mock.status === 'Taken'
+                          ? mock.finishedPaper
+                            ? 'Yes'
+                            : 'Submitted'
+                          : inProgress
+                            ? 'In progress'
+                            : 'Not yet'}
+                      </td>
+                      <td className="px-4 py-4 text-slate-700">{mock.mistakeType}</td>
+                      <td className="max-w-52 px-4 py-4 text-slate-500">
+                        {mock.keyMistakes
+                          ? `${mock.keyMistakes.slice(0, 52)}${mock.keyMistakes.length > 52 ? '...' : ''}`
+                          : hasReview
+                            ? 'Open review for explanations and tags'
+                            : 'Tap to add notes'}
+                      </td>
+                    </tr>
+
+                    {expandedMockId === mock.id ? (
+                      <tr className="border-t border-slate-100 bg-slate-50/60">
+                        <td className="px-4 py-5" colSpan={11}>
+                          {summary ? (
+                            <div className="mb-4 grid gap-3 md:grid-cols-4">
+                              <div className="rounded-[20px] border border-slate-200 bg-white px-4 py-3">
+                                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Accuracy</div>
+                                <div className="mt-2 text-xl text-slate-800">{mock.accuracy}%</div>
+                              </div>
+                              <div className="rounded-[20px] border border-slate-200 bg-white px-4 py-3">
+                                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Attempted</div>
+                                <div className="mt-2 text-xl text-slate-800">{mock.questionsAttempted}</div>
+                              </div>
+                              <div className="rounded-[20px] border border-slate-200 bg-white px-4 py-3">
+                                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Skipped</div>
+                                <div className="mt-2 text-xl text-slate-800">{mock.questionsSkipped}</div>
+                              </div>
+                              <div className="rounded-[20px] border border-slate-200 bg-white px-4 py-3">
+                                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Review mode</div>
+                                <Link
+                                  className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-slate-800 underline decoration-slate-300 underline-offset-4"
+                                  onClick={(event) => event.stopPropagation()}
+                                  to={`/mocks/${mock.id}/review`}
+                                >
+                                  Open answers →
+                                </Link>
+                              </div>
+                            </div>
+                          ) : null}
+
+                          <div className="grid gap-4 xl:grid-cols-4">
                           <label>
                             <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Status</span>
                             <select
@@ -99,6 +162,7 @@ const MocksPage = () => {
                               value={mock.status}
                             >
                               <option>Pending</option>
+                              <option>In Progress</option>
                               <option>Taken</option>
                             </select>
                           </label>
@@ -220,11 +284,37 @@ const MocksPage = () => {
                             value={mock.keyMistakes}
                           />
                         </label>
+
+                        <div className="mt-4 flex flex-wrap gap-3">
+                          {mock.status !== 'Taken' ? (
+                            <button
+                              className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                actions.startMockAttempt(mock.id, mock.questionBankKey);
+                                navigate(`/mocks/${mock.id}/take`);
+                              }}
+                              type="button"
+                            >
+                              {inProgress ? 'Resume in-app mock' : 'Start in-app mock'}
+                            </button>
+                          ) : null}
+                          {hasReview ? (
+                            <Link
+                              className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                              onClick={(event) => event.stopPropagation()}
+                              to={`/mocks/${mock.id}/review`}
+                            >
+                              Review answers →
+                            </Link>
+                          ) : null}
+                        </div>
                       </td>
                     </tr>
                   ) : null}
-                </Fragment>
-              ))}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>

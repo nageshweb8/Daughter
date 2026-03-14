@@ -16,9 +16,9 @@ import { MISTAKE_TIPS } from '../utils/selectors';
 
 const mistakeColors = {
   'Concept gap': '#60a5fa',
-  'Silly error': '#fb7185',
+  'Calculation mistake': '#c084fc',
   'Time pressure': '#f59e0b',
-  'Not covered': '#14b8a6',
+  'Careless mistake': '#fb7185',
 };
 
 const subjectLineColors = {
@@ -28,9 +28,9 @@ const subjectLineColors = {
 };
 
 const directionCopy = {
-  down: 'Silly errors are easing off over recent mocks. That is exactly the kind of trend you want.',
-  steady: 'Silly errors are holding steady. A small end-of-paper check habit could shift this quickly.',
-  up: 'Silly errors are showing up a bit more lately. That usually responds well to calmer last-minute review.',
+  down: 'Careless mistakes are easing off over recent mocks. That is exactly the kind of trend you want.',
+  steady: 'Careless mistakes are holding steady. A small end-of-paper check habit could shift this quickly.',
+  up: 'Careless mistakes are showing up a bit more lately. That usually responds well to calmer last-minute review.',
 };
 
 const InsightsPage = () => {
@@ -38,7 +38,7 @@ const InsightsPage = () => {
     mistakeBreakdown,
     dominantMistakeInsight,
     subjectMistakeBreakdown,
-    sillyErrorTrend,
+    carelessMistakeTrend,
     confidenceTimeline,
     weeklyHighConfidenceMoves,
     lowConfidenceFootnote,
@@ -88,9 +88,9 @@ const InsightsPage = () => {
                 <Tooltip />
                 <Legend />
                 <Bar dataKey="Concept gap" stackId="stack" fill={mistakeColors['Concept gap']} radius={[8, 8, 0, 0]} />
-                <Bar dataKey="Silly error" stackId="stack" fill={mistakeColors['Silly error']} />
+                <Bar dataKey="Calculation mistake" stackId="stack" fill={mistakeColors['Calculation mistake']} />
                 <Bar dataKey="Time pressure" stackId="stack" fill={mistakeColors['Time pressure']} />
-                <Bar dataKey="Not covered" stackId="stack" fill={mistakeColors['Not covered']} />
+                <Bar dataKey="Careless mistake" stackId="stack" fill={mistakeColors['Careless mistake']} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -100,25 +100,25 @@ const InsightsPage = () => {
       <section className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="chart-frame">
           <h2 className="section-title">Trend over mocks</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-500">{directionCopy[sillyErrorTrend.direction]}</p>
+          <p className="mt-2 text-sm leading-7 text-slate-500">{directionCopy[carelessMistakeTrend.direction]}</p>
           <div className="mt-5 rounded-[22px] border border-slate-200/80 bg-slate-50/80 p-4">
             <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Progress indicator</div>
             <div className="mt-2 text-2xl text-slate-800">
-              {sillyErrorTrend.direction === 'down'
-                ? 'Silly errors are decreasing'
-                : sillyErrorTrend.direction === 'up'
-                  ? 'Silly errors are rising a bit'
-                  : 'Silly errors are staying about level'}
+              {carelessMistakeTrend.direction === 'down'
+                ? 'Careless mistakes are decreasing'
+                : carelessMistakeTrend.direction === 'up'
+                  ? 'Careless mistakes are rising a bit'
+                  : 'Careless mistakes are staying about level'}
             </div>
           </div>
           <div className="mt-6 h-64 w-full">
             <ResponsiveContainer>
-              <LineChart data={sillyErrorTrend.entries}>
+              <LineChart data={carelessMistakeTrend.entries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="name" stroke="#94a3b8" />
                 <YAxis stroke="#94a3b8" allowDecimals={false} domain={[0, 1]} />
                 <Tooltip />
-                <Line dataKey="silly" stroke="#fb7185" strokeWidth={3} type="monotone" name="Silly error" />
+                <Line dataKey="careless" stroke="#fb7185" strokeWidth={3} type="monotone" name="Careless mistake" />
               </LineChart>
             </ResponsiveContainer>
           </div>

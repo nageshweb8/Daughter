@@ -9,21 +9,17 @@ import {
   startOfDay,
 } from 'date-fns';
 import { SUBJECT_ORDER } from '../data/seed';
+import { REVIEW_MISTAKE_TYPES, normalizeMistakeType } from './mockEngine';
 
 export const APP_STORAGE_KEY = 'jee-study-companion-state-v1';
 
-export const MISTAKE_TYPES = [
-  'Concept gap',
-  'Silly error',
-  'Time pressure',
-  'Not covered',
-];
+export const MISTAKE_TYPES = REVIEW_MISTAKE_TYPES;
 
 export const MISTAKE_TIPS = {
   'Concept gap': 'Use Claude to re-explain the concept and do 5 fresh problems on it.',
-  'Silly error': 'In the next mock, circle back to check the last 5 answers before submitting.',
+  'Calculation mistake': 'Do a 10-question working-steps drill and slow down just enough to write cleaner intermediate steps.',
   'Time pressure': 'Do 10-question timed sprints daily — set a 12-minute timer.',
-  'Not covered': 'This topic is in your weak list — schedule it in tomorrow morning’s slot.',
+  'Careless mistake': 'In the next mock, circle back to check the last 5 answers before submitting.',
 };
 
 const todayLike = (now = new Date()) => startOfDay(now);
@@ -279,7 +275,7 @@ export const getMistakeBreakdown = (mocks) => {
   }, {});
 
   getTakenMocks(mocks).forEach((mock) => {
-    counts[mock.mistakeType] += 1;
+    counts[normalizeMistakeType(mock.mistakeType)] += 1;
   });
 
   return MISTAKE_TYPES.map((type) => ({ name: type, value: counts[type] }));
@@ -293,7 +289,7 @@ export const getSubjectMistakeBreakdown = (mocks) =>
     }, {});
 
     getTakenMocks(mocks).forEach((mock) => {
-      const type = mock.subjectMistakes?.[subject] || mock.mistakeType;
+      const type = normalizeMistakeType(mock.subjectMistakes?.[subject] || mock.mistakeType);
       counts[type] += 1;
     });
 
@@ -316,9 +312,9 @@ export const getDominantMistakeInsight = (mocks) => {
 
   const copyMap = {
     'Concept gap': 'Most of your mistakes are Concept gaps — useful signal, because this shows you exactly what to revisit next.',
-    'Silly error': 'Most of your mistakes are Silly errors — great news, these are the easiest to fix with timed practice.',
+    'Calculation mistake': 'Calculation mistakes are showing up most — that usually improves nicely with slower, cleaner working for a few rounds.',
     'Time pressure': 'Time pressure is showing up most — that usually improves fast once the timing rhythm clicks.',
-    'Not covered': 'A few questions are coming from not-yet-covered areas — that means your next score lift is very reachable.',
+    'Careless mistake': 'Careless mistakes are leading right now — good news, because those are often the quickest points to win back.',
   };
 
   return {
@@ -327,15 +323,19 @@ export const getDominantMistakeInsight = (mocks) => {
   };
 };
 
-export const getSillyErrorTrend = (mocks) => {
+export const getCarelessMistakeTrend = (mocks) => {
   const takenMocks = getTakenMocks(mocks);
   const entries = takenMocks.map((mock, index) => ({
     name: `${index + 1}`,
-    silly: mock.mistakeType === 'Silly error' ? 1 : 0,
+    careless: normalizeMistakeType(mock.mistakeType) === 'Careless mistake' ? 1 : 0,
   }));
 
-  const early = entries.slice(0, Math.ceil(entries.length / 2)).reduce((sum, item) => sum + item.silly, 0);
-  const late = entries.slice(Math.ceil(entries.length / 2)).reduce((sum, item) => sum + item.silly, 0);
+  const early = entries
+    .slice(0, Math.ceil(entries.length / 2))
+    .reduce((sum, item) => sum + item.careless, 0);
+  const late = entries
+    .slice(Math.ceil(entries.length / 2))
+    .reduce((sum, item) => sum + item.careless, 0);
 
   return {
     entries,
@@ -384,4 +384,3 @@ export const getTodayGreeting = (studentName, now = new Date()) => {
 
 export const getTimelineFootnote = (topics) =>
   SUBJECT_ORDER.reduce((sum, subject) => sum + (topics[subject] || []).filter((topic) => topic.confidence === 'Low').length, 0);
-

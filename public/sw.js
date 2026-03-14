@@ -1,64 +1,85 @@
-const CACHE_NAME = 'jee-study-companion-v1';
+const CACHE_NAME = 'jee-study-companion-v2';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest'];
+const isLocalhost = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
-  );
-  self.skipWaiting();
-});
+const clearCaches = () =>
+  caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))));
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key)),
-      ),
-    ),
-  );
-  self.clients.claim();
-});
+if (isLocalhost) {
+  self.addEventListener('install', () => {
+    self.skipWaiting();
+  });
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') {
-    return;
-  }
-
-  const { request } = event;
-  const requestUrl = new URL(request.url);
-
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const responseClone = response.clone();
-          caches
-            .open(CACHE_NAME)
-            .then((cache) => cache.put(request, responseClone));
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/'))),
+  self.addEventListener('activate', (event) => {
+    event.waitUntil(
+      (async () => {
+        await clearCaches();
+        await self.registration.unregister();
+        const clients = await self.clients.matchAll({ type: 'window' });
+        clients.forEach((client) => client.navigate(client.url));
+      })(),
     );
-    return;
-  }
+  });
+} else {
+  self.addEventListener('install', (event) => {
+    event.waitUntil(
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
+    );
+    self.skipWaiting();
+  });
 
-  if (requestUrl.origin !== self.location.origin) {
-    return;
-  }
+  self.addEventListener('activate', (event) => {
+    event.waitUntil(
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
+        ),
+      ),
+    );
+    self.clients.claim();
+  });
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
+  self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') {
+      return;
+    }
 
-      return fetch(request).then((response) => {
-        const responseClone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-        return response;
-      });
-    }),
-  );
-});
+    const { request } = event;
+    const requestUrl = new URL(request.url);
+
+    if (request.mode === 'navigate') {
+      event.respondWith(
+        fetch(request)
+          .then((response) => {
+            const responseClone = response.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(request, responseClone));
+            return response;
+          })
+          .catch(() => caches.match(request).then((cached) => cached || caches.match('/'))),
+      );
+      return;
+    }
+
+    if (requestUrl.origin !== self.location.origin) {
+      return;
+    }
+
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) {
+          return cached;
+        }
+
+        return fetch(request).then((response) => {
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          return response;
+        });
+      }),
+    );
+  });
+}

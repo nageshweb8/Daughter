@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { startOfDay } from 'date-fns';
-import { createInitialState } from '../data/seed';
+import { createInitialState, SUBJECT_ORDER } from '../data/seed';
 import {
   APP_STORAGE_KEY,
   getConfidenceTimeline,
@@ -12,7 +12,7 @@ import {
   getMockTrendData,
   getMotivationalMessage,
   getRecentWins,
-  getSillyErrorTrend,
+  getCarelessMistakeTrend,
   getStreakSummary,
   getSubjectMistakeBreakdown,
   getSubjectProgress,
@@ -21,8 +21,94 @@ import {
   getWeakTopics,
   getWeeklyHighConfidenceMoves,
 } from '../utils/selectors';
+import {
+  createMockAttempt,
+  normalizeMistakeType,
+  summarizeMockAttempt,
+} from '../utils/mockEngine';
 
 const AppContext = createContext(null);
+
+const migrateState = (savedState) => {
+  const freshState = createInitialState();
+  const savedMocks = Array.isArray(savedState?.mocks) ? savedState.mocks : [];
+  const savedAttempts = savedState?.mockAttempts || {};
+
+  const mocks = freshState.mocks.map((freshMock) => {
+    const savedMock = savedMocks.find((mock) => mock.id === freshMock.id) || {};
+
+    return {
+      ...freshMock,
+      ...savedMock,
+      questionBankKey: savedMock.questionBankKey || freshMock.questionBankKey,
+      mistakeType: normalizeMistakeType(savedMock.mistakeType || freshMock.mistakeType),
+      subjectMistakes: SUBJECT_ORDER.reduce((acc, subject) => {
+        acc[subject] = normalizeMistakeType(
+          savedMock.subjectMistakes?.[subject] || freshMock.subjectMistakes[subject],
+        );
+        return acc;
+      }, {}),
+      status:
+        savedMock.status === 'Taken' || savedMock.status === 'In Progress'
+          ? savedMock.status
+          : 'Pending',
+      accuracy: savedMock.accuracy ?? freshMock.accuracy,
+      questionsAttempted: savedMock.questionsAttempted ?? freshMock.questionsAttempted,
+      questionsSkipped: savedMock.questionsSkipped ?? freshMock.questionsSkipped,
+    };
+  });
+
+  const mockAttempts = Object.fromEntries(
+    Object.entries(savedAttempts).map(([mockId, attempt]) => {
+      const matchingMock = mocks.find((mock) => mock.id === mockId);
+
+      return [
+        mockId,
+        {
+          ...attempt,
+          questionBankKey: attempt.questionBankKey || matchingMock?.questionBankKey,
+          currentQuestionIndex: attempt.currentQuestionIndex || 0,
+          answers: attempt.answers || {},
+          markedForReviewIds: attempt.markedForReviewIds || [],
+          autoSubmitted: Boolean(attempt.autoSubmitted),
+          mistakeTags: Object.fromEntries(
+            Object.entries(attempt.mistakeTags || {}).map(([questionId, mistakeType]) => [
+              questionId,
+              normalizeMistakeType(mistakeType),
+            ]),
+          ),
+        },
+      ];
+    }),
+  );
+
+  const mocksWithAttemptStatus = mocks.map((mock) => {
+    const attempt = mockAttempts[mock.id];
+    if (attempt && !attempt.submittedAt && mock.status !== 'Taken') {
+      return {
+        ...mock,
+        status: 'In Progress',
+      };
+    }
+
+    return mock;
+  });
+
+  return {
+    ...freshState,
+    ...savedState,
+    version: 2,
+    days: savedState?.days || freshState.days,
+    mocks: mocksWithAttemptStatus,
+    mockAttempts,
+    topics: savedState?.topics || freshState.topics,
+    ui: {
+      ...freshState.ui,
+      ...savedState?.ui,
+      celebratedMilestones: savedState?.ui?.celebratedMilestones || [],
+    },
+  };
+};
 
 const loadState = () => {
   try {
@@ -32,11 +118,7 @@ const loadState = () => {
     }
 
     const parsed = JSON.parse(raw);
-    if (parsed?.version !== 1) {
-      const fresh = createInitialState();
-      return { ...fresh, studentName: parsed?.studentName || '' };
-    }
-    return parsed;
+    return migrateState(parsed);
   } catch {
     return createInitialState();
   }
@@ -174,6 +256,198 @@ export const AppProvider = ({ children }) => {
           ),
         }));
       },
+      startMockAttempt(mockId, questionBankKey) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          const nextAttempt =
+            existingAttempt && !existingAttempt.submittedAt
+              ? existingAttempt
+              : createMockAttempt({ mockId, questionBankKey });
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: nextAttempt,
+            },
+            mocks: current.mocks.map((mock) =>
+              mock.id !== mockId
+                ? mock
+                : {
+                    ...mock,
+                    questionBankKey: questionBankKey || mock.questionBankKey,
+                    status: mock.status === 'Taken' ? 'Taken' : 'In Progress',
+                  },
+            ),
+          };
+        });
+      },
+      setMockCurrentQuestion(mockId, currentQuestionIndex) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          if (!existingAttempt) {
+            return current;
+          }
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: {
+                ...existingAttempt,
+                currentQuestionIndex,
+              },
+            },
+          };
+        });
+      },
+      answerMockQuestion(mockId, questionId, answerIndex) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          if (!existingAttempt || existingAttempt.submittedAt) {
+            return current;
+          }
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: {
+                ...existingAttempt,
+                answers: {
+                  ...existingAttempt.answers,
+                  [questionId]: answerIndex,
+                },
+              },
+            },
+          };
+        });
+      },
+      clearMockAnswer(mockId, questionId) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          if (!existingAttempt || existingAttempt.submittedAt) {
+            return current;
+          }
+
+          const nextAnswers = { ...existingAttempt.answers };
+          delete nextAnswers[questionId];
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: {
+                ...existingAttempt,
+                answers: nextAnswers,
+              },
+            },
+          };
+        });
+      },
+      toggleMockQuestionReview(mockId, questionId) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          if (!existingAttempt || existingAttempt.submittedAt) {
+            return current;
+          }
+
+          const alreadyMarked = existingAttempt.markedForReviewIds.includes(questionId);
+          const markedForReviewIds = alreadyMarked
+            ? existingAttempt.markedForReviewIds.filter((id) => id !== questionId)
+            : [...existingAttempt.markedForReviewIds, questionId];
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: {
+                ...existingAttempt,
+                markedForReviewIds,
+              },
+            },
+          };
+        });
+      },
+      submitMockAttempt(mockId, questionBank, options = {}) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          if (!existingAttempt || existingAttempt.submittedAt) {
+            return current;
+          }
+
+          const summary = summarizeMockAttempt(
+            questionBank,
+            existingAttempt,
+            options.submittedAt || new Date().toISOString(),
+          );
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: {
+                ...existingAttempt,
+                submittedAt: summary.submittedAt,
+                autoSubmitted: Boolean(options.autoSubmitted),
+                mistakeTags: summary.mistakeTags,
+                results: summary.results,
+              },
+            },
+            mocks: current.mocks.map((mock) =>
+              mock.id !== mockId
+                ? mock
+                : {
+                    ...mock,
+                    ...summary.mockPatch,
+                    status: 'Taken',
+                  },
+            ),
+          };
+        });
+      },
+      updateMockReviewTag(mockId, questionBank, questionId, mistakeType) {
+        updateState((current) => {
+          const existingAttempt = current.mockAttempts[mockId];
+          if (!existingAttempt) {
+            return current;
+          }
+
+          const nextAttempt = {
+            ...existingAttempt,
+            mistakeTags: {
+              ...existingAttempt.mistakeTags,
+              [questionId]: normalizeMistakeType(mistakeType),
+            },
+          };
+          const summary = summarizeMockAttempt(
+            questionBank,
+            nextAttempt,
+            existingAttempt.submittedAt || new Date().toISOString(),
+          );
+
+          return {
+            ...current,
+            mockAttempts: {
+              ...current.mockAttempts,
+              [mockId]: {
+                ...nextAttempt,
+                submittedAt: summary.submittedAt,
+                results: summary.results,
+                mistakeTags: summary.mistakeTags,
+              },
+            },
+            mocks: current.mocks.map((mock) =>
+              mock.id !== mockId
+                ? mock
+                : {
+                    ...mock,
+                    ...summary.mockPatch,
+                  },
+            ),
+          };
+        });
+      },
       updateTopic(subject, topicId, patch) {
         updateState((current) => ({
           ...current,
@@ -231,7 +505,7 @@ export const AppProvider = ({ children }) => {
       mistakeBreakdown: getMistakeBreakdown(state.mocks),
       dominantMistakeInsight: getDominantMistakeInsight(state.mocks),
       subjectMistakeBreakdown: getSubjectMistakeBreakdown(state.mocks),
-      sillyErrorTrend: getSillyErrorTrend(state.mocks),
+      carelessMistakeTrend: getCarelessMistakeTrend(state.mocks),
       confidenceTimeline: getConfidenceTimeline(state.topics, state.startDate),
       lowConfidenceFootnote: getTimelineFootnote(state.topics),
       countdowns: {

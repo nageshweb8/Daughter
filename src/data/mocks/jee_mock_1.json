@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "jee_mock_1-1",
+    "subject": "Physics",
+    "topic": "Laws of motion",
+    "question": "A 3 kg block is pulled by a constant horizontal force of 9 N on a frictionless surface. What is its acceleration?",
+    "options": [
+      "2.25 m/s²",
+      "5 m/s²",
+      "4.5 m/s²",
+      "3 m/s²"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Use Newton’s second law: a = F/m."
+  },
+  {
+    "id": "jee_mock_1-2",
+    "subject": "Physics",
+    "topic": "Laws of motion",
+    "question": "If the net external force on a moving body becomes zero, what happens next?",
+    "options": [
+      "It must move in a circle.",
+      "Its speed keeps increasing uniformly.",
+      "It keeps moving with constant velocity.",
+      "It immediately comes to rest."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Zero net force means zero acceleration, so velocity stays constant."
+  },
+  {
+    "id": "jee_mock_1-3",
+    "subject": "Physics",
+    "topic": "Work energy power",
+    "question": "A force of 12 N acts along the direction of motion and moves a block through 5 m. The work done is",
+    "options": [
+      "17 J",
+      "60 J",
+      "72 J",
+      "30 J"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For force along displacement, work = F × s."
+  },
+  {
+    "id": "jee_mock_1-4",
+    "subject": "Physics",
+    "topic": "Work energy power",
+    "question": "A body moves with speed 3 m/s under a constant driving force of 13 N along its motion. Power delivered by the force is",
+    "options": [
+      "16 W",
+      "4.33 W",
+      "39 W",
+      "19.5 W"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Power for force along velocity is P = Fv."
+  },
+  {
+    "id": "jee_mock_1-5",
+    "subject": "Physics",
+    "topic": "Rotational motion",
+    "question": "A rigid body has moment of inertia 3 kg·m² and angular acceleration 4 rad/s². The applied torque is",
+    "options": [
+      "1.33 N·m",
+      "12 N·m",
+      "6 N·m",
+      "7 N·m"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Rotational analogue of Newton’s law: τ = Iα."
+  },
+  {
+    "id": "jee_mock_1-6",
+    "subject": "Physics",
+    "topic": "Rotational motion",
+    "question": "A wheel starts from rest with constant angular acceleration 3 rad/s² for 4 s. Its angular speed after that interval is",
+    "options": [
+      "14 rad/s",
+      "12 rad/s",
+      "7 rad/s",
+      "6 rad/s"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For motion from rest, ω = αt."
+  },
+  {
+    "id": "jee_mock_1-7",
+    "subject": "Physics",
+    "topic": "Gravitation",
+    "question": "If the distance between two masses is doubled, the gravitational force between them becomes",
+    "options": [
+      "one-half of the original value.",
+      "one-fourth of the original value.",
+      "twice the original value.",
+      "four times the original value."
+    ],
+    "correctAnswer": 1,
+    "explanation": "F is inversely proportional to r²."
+  },
+  {
+    "id": "jee_mock_1-8",
+    "subject": "Physics",
+    "topic": "Gravitation",
+    "question": "At a distance 3R from Earth’s centre, the gravitational field magnitude is how many times the value at the surface?",
+    "options": [
+      "0.21",
+      "0.25",
+      "0.33",
+      "0.11"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Field g varies as 1/r² from the centre."
+  },
+  {
+    "id": "jee_mock_1-9",
+    "subject": "Physics",
+    "topic": "Thermodynamics",
+    "question": "A gas absorbs 35 J of heat and does 12 J of work. Change in internal energy is",
+    "options": [
+      "-23 J",
+      "2.92 J",
+      "23 J",
+      "47 J"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Apply the first law: ΔU = Q - W."
+  },
+  {
+    "id": "jee_mock_1-10",
+    "subject": "Physics",
+    "topic": "Thermodynamics",
+    "question": "In an isochoric process for an ideal gas, which quantity is definitely zero?",
+    "options": [
+      "Work done by the gas",
+      "Temperature change",
+      "Heat supplied",
+      "Change in internal energy"
+    ],
+    "correctAnswer": 0,
+    "explanation": "At constant volume, W = PΔV = 0."
+  },
+  {
+    "id": "jee_mock_1-11",
+    "subject": "Physics",
+    "topic": "Kinetic theory",
+    "question": "If the absolute temperature of an ideal gas becomes four times, the rms speed becomes",
+    "options": [
+      "half the original value.",
+      "four times the original value.",
+      "one-fourth of the original value.",
+      "twice the original value."
+    ],
+    "correctAnswer": 3,
+    "explanation": "vrms is proportional to √T."
+  },
+  {
+    "id": "jee_mock_1-12",
+    "subject": "Physics",
+    "topic": "Kinetic theory",
+    "question": "The average translational kinetic energy per molecule of an ideal gas at temperature 350 K is",
+    "options": [
+      "1.5 kT",
+      "2 kT",
+      "3 kT",
+      "1 kT"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Average translational kinetic energy per molecule is 3kT/2."
+  },
+  {
+    "id": "jee_mock_1-13",
+    "subject": "Physics",
+    "topic": "Electrostatics",
+    "question": "Ignoring the Coulomb constant, the force factor between charges 3 C and 4 C placed 2 m apart is",
+    "options": [
+      "12",
+      "7",
+      "3",
+      "6"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Coulomb force is proportional to q1q2/r²."
+  },
+  {
+    "id": "jee_mock_1-14",
+    "subject": "Physics",
+    "topic": "Electrostatics",
+    "question": "Which strategy is usually best first in a symmetric electrostatics problem?",
+    "options": [
+      "Look for symmetry before writing a long Coulomb-sum.",
+      "Expand everything directly into components.",
+      "Treat potential and field as the same quantity.",
+      "Ignore charge signs in the first step."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Symmetry often simplifies field and potential questions immediately."
+  },
+  {
+    "id": "jee_mock_1-15",
+    "subject": "Physics",
+    "topic": "Capacitors",
+    "question": "Capacitors of 7 µF and 4 µF are connected in series. Their equivalent capacitance is",
+    "options": [
+      "3 µF",
+      "11 µF",
+      "5.5 µF",
+      "2.55 µF"
+    ],
+    "correctAnswer": 3,
+    "explanation": "For series combination, 1/Ceq = 1/C1 + 1/C2."
+  },
+  {
+    "id": "jee_mock_1-16",
+    "subject": "Physics",
+    "topic": "Capacitors",
+    "question": "For an isolated capacitor, which quantity stays fixed when a dielectric slab is inserted?",
+    "options": [
+      "Charge on the capacitor",
+      "Potential difference",
+      "Capacitance",
+      "Stored energy"
+    ],
+    "correctAnswer": 0,
+    "explanation": "If the capacitor is isolated, charge cannot flow away."
+  },
+  {
+    "id": "jee_mock_1-17",
+    "subject": "Physics",
+    "topic": "Current electricity",
+    "question": "Resistors 3 Ω and 5 Ω are connected in series. The equivalent resistance is",
+    "options": [
+      "2 Ω",
+      "8 Ω",
+      "1.88 Ω",
+      "15 Ω"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Series resistances add directly."
+  },
+  {
+    "id": "jee_mock_1-18",
+    "subject": "Physics",
+    "topic": "Current electricity",
+    "question": "A 4 Ω resistor is connected across a 14 V source. Current through it is",
+    "options": [
+      "56 A",
+      "0.29 A",
+      "10 A",
+      "3.5 A"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Use Ohm’s law: I = V/R."
+  },
+  {
+    "id": "jee_mock_1-19",
+    "subject": "Physics",
+    "topic": "Magnetic effects",
+    "question": "A charge 3 C moves with speed 4 m/s perpendicular to a 2 T magnetic field. Magnetic force magnitude is",
+    "options": [
+      "12 N",
+      "24 N",
+      "8 N",
+      "9 N"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For perpendicular motion, F = qvB."
+  },
+  {
+    "id": "jee_mock_1-20",
+    "subject": "Physics",
+    "topic": "Magnetic effects",
+    "question": "Ignoring constants, the magnetic field factor at distance 2 m from a long straight wire carrying 3 A is",
+    "options": [
+      "6",
+      "0.67",
+      "1.5",
+      "1"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Field near a long straight current-carrying wire varies as I/r."
+  },
+  {
+    "id": "jee_mock_1-21",
+    "subject": "Physics",
+    "topic": "EMI",
+    "question": "A loop of area 3 m² experiences a magnetic field change at 4 T/s perpendicular to it. Induced emf magnitude is",
+    "options": [
+      "0.75 V",
+      "12 V",
+      "7 V",
+      "1.33 V"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For perpendicular field change, emf = A × dB/dt."
+  },
+  {
+    "id": "jee_mock_1-22",
+    "subject": "Physics",
+    "topic": "EMI",
+    "question": "Lenz’s law tells us that the induced current always flows in a direction that",
+    "options": [
+      "always reduces resistance in the loop.",
+      "makes the flux permanently zero.",
+      "opposes the change in magnetic flux producing it.",
+      "supports the change in magnetic flux."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Lenz’s law encodes opposition to the cause producing the induced emf."
+  },
+  {
+    "id": "jee_mock_1-23",
+    "subject": "Physics",
+    "topic": "AC circuits",
+    "question": "If the peak voltage of an AC source is 120 V, its rms voltage is",
+    "options": [
+      "169.71 V",
+      "84.85 V",
+      "60 V",
+      "120 V"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Vrms = Vmax / √2 for a sinusoidal source."
+  },
+  {
+    "id": "jee_mock_1-24",
+    "subject": "Physics",
+    "topic": "AC circuits",
+    "question": "Ignoring SI prefixes and using C = 3 F, the capacitive reactance factor for angular frequency 60 rad/s is",
+    "options": [
+      "180",
+      "20",
+      "0.01",
+      "0.05"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Capacitive reactance is Xc = 1/(ωC)."
+  },
+  {
+    "id": "jee_mock_1-25",
+    "subject": "Physics",
+    "topic": "Ray optics",
+    "question": "For a thin lens with focal length 11 cm forming an image at 16 cm, the object distance magnitude is",
+    "options": [
+      "27 cm",
+      "5 cm",
+      "6.52 cm",
+      "35.2 cm"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Use 1/f = 1/v - 1/u and solve for |u|."
+  },
+  {
+    "id": "jee_mock_1-26",
+    "subject": "Physics",
+    "topic": "Ray optics",
+    "question": "Which habit prevents many sign-convention mistakes in ray optics?",
+    "options": [
+      "Take all distances as positive by default.",
+      "Use mirror and lens signs interchangeably.",
+      "Draw the rough ray diagram before starting algebra.",
+      "Memorize only the final formula and skip the sketch."
+    ],
+    "correctAnswer": 2,
+    "explanation": "The sketch fixes orientation and sign choices early."
+  },
+  {
+    "id": "jee_mock_1-27",
+    "subject": "Physics",
+    "topic": "Wave optics",
+    "question": "In YDSE, λ = 5×10⁻⁷ m, D = 2 m and d = 3×10⁻⁴ m. Fringe width is",
+    "options": [
+      "0 m",
+      "0 m",
+      "1200 m",
+      "0 m"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Fringe width β = λD/d."
+  },
+  {
+    "id": "jee_mock_1-28",
+    "subject": "Physics",
+    "topic": "Wave optics",
+    "question": "For a bright fringe in YDSE, the path difference between the two waves must be",
+    "options": [
+      "always zero only.",
+      "exactly λ/4.",
+      "an odd multiple of λ/2.",
+      "an integer multiple of the wavelength."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Constructive interference occurs at Δx = nλ."
+  },
+  {
+    "id": "jee_mock_1-29",
+    "subject": "Physics",
+    "topic": "Modern physics",
+    "question": "In a photoelectric setup, light of energy 7 eV falls on a metal with work function 3 eV. Maximum kinetic energy of emitted electrons is",
+    "options": [
+      "4 eV",
+      "2.33 eV",
+      "-4 eV",
+      "10 eV"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Photoelectric equation: Kmax = hν - φ."
+  },
+  {
+    "id": "jee_mock_1-30",
+    "subject": "Physics",
+    "topic": "Modern physics",
+    "question": "A radioactive sample passes through 3 half-lives. Fraction remaining is",
+    "options": [
+      "0.13",
+      "0.88",
+      "0.33",
+      "0.17"
+    ],
+    "correctAnswer": 0,
+    "explanation": "After n half-lives, remaining fraction is (1/2)^n."
+  },
+  {
+    "id": "jee_mock_1-31",
+    "subject": "Maths",
+    "topic": "Limits",
+    "question": "Evaluate lim(x→3) [(x² - 9) / (x - 3)].",
+    "options": [
+      "3",
+      "8",
+      "9",
+      "6"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Factor the numerator: (x-a)(x+a)."
+  },
+  {
+    "id": "jee_mock_1-32",
+    "subject": "Maths",
+    "topic": "Limits",
+    "question": "The standard limit lim(x→0) [sin(kx)/x] equals",
+    "options": [
+      "9",
+      "4",
+      "3",
+      "2"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Use lim(t→0) sin t / t = 1 after substitution t = kx."
+  },
+  {
+    "id": "jee_mock_1-33",
+    "subject": "Maths",
+    "topic": "Limits",
+    "question": "Evaluate lim(h→0) [√(10 + h) - √10] / h.",
+    "options": [
+      "0.32",
+      "0.16",
+      "1.58",
+      "0.1"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Rationalize the numerator or recognize the derivative of √x."
+  },
+  {
+    "id": "jee_mock_1-34",
+    "subject": "Maths",
+    "topic": "Derivatives",
+    "question": "If f(x) = x³ + 3x, then f'(2) is",
+    "options": [
+      "7",
+      "9",
+      "15",
+      "11"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Differentiate term by term: d/dx(x³) = 3x² and d/dx(cx) = c."
+  },
+  {
+    "id": "jee_mock_1-35",
+    "subject": "Maths",
+    "topic": "Derivatives",
+    "question": "The derivative of sin(4x) at x = 0 is",
+    "options": [
+      "16",
+      "4",
+      "0",
+      "1"
+    ],
+    "correctAnswer": 1,
+    "explanation": "d/dx[sin(ax)] = a cos(ax), and cos 0 = 1."
+  },
+  {
+    "id": "jee_mock_1-36",
+    "subject": "Maths",
+    "topic": "Derivatives",
+    "question": "The slope of the tangent to y = x² at x = 3 is",
+    "options": [
+      "12",
+      "6",
+      "3",
+      "9"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For y = x², dy/dx = 2x."
+  },
+  {
+    "id": "jee_mock_1-37",
+    "subject": "Maths",
+    "topic": "Integration",
+    "question": "∫ x^3 dx equals",
+    "options": [
+      "x^3/3 + C",
+      "x^4/4 + C",
+      "4x^3 + C",
+      "x^2/3 + C"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Use the power rule for integration."
+  },
+  {
+    "id": "jee_mock_1-38",
+    "subject": "Maths",
+    "topic": "Integration",
+    "question": "Evaluate ∫₀^3 2x dx.",
+    "options": [
+      "4.5",
+      "3",
+      "6",
+      "9"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Integral of 2x is x², then apply limits."
+  },
+  {
+    "id": "jee_mock_1-39",
+    "subject": "Maths",
+    "topic": "Integration",
+    "question": "∫ [1/(x + 2)] dx equals",
+    "options": [
+      "(x + 2)²/2 + C",
+      "e^(x + 2) + C",
+      "ln|x + 2| + C",
+      "1/(x + 2)² + C"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Integral of 1/u is ln|u| + C."
+  },
+  {
+    "id": "jee_mock_1-40",
+    "subject": "Maths",
+    "topic": "Coordinate geometry - circles",
+    "question": "The circle x² + y² - 4x + 6y - 12 = 0 has centre at",
+    "options": [
+      "(2, -3)",
+      "(2, 3)",
+      "(-2, 3)",
+      "(4, -6)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Compare with x² + y² - 2gx - 2fy + c = 0."
+  },
+  {
+    "id": "jee_mock_1-41",
+    "subject": "Maths",
+    "topic": "Coordinate geometry - circles",
+    "question": "Radius of the circle (x - 3)² + (y + 2)² = 25 is",
+    "options": [
+      "10",
+      "25",
+      "√25/2",
+      "5"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Read the radius directly from r² = 25."
+  },
+  {
+    "id": "jee_mock_1-42",
+    "subject": "Maths",
+    "topic": "Coordinate geometry - circles",
+    "question": "Equation of the circle centered at origin and passing through (5, 0) is",
+    "options": [
+      "x² + y² = 25",
+      "x² - y² = 25",
+      "x + y = 5",
+      "x² + y² = 5"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A circle centered at the origin has equation x² + y² = r²."
+  },
+  {
+    "id": "jee_mock_1-43",
+    "subject": "Maths",
+    "topic": "Coordinate geometry - conics",
+    "question": "The eccentricity of a parabola is",
+    "options": [
+      "depends on the axis length",
+      "0",
+      "1",
+      "2"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Every parabola has eccentricity 1."
+  },
+  {
+    "id": "jee_mock_1-44",
+    "subject": "Maths",
+    "topic": "Coordinate geometry - conics",
+    "question": "For the parabola y² = 4ax, the focus is at",
+    "options": [
+      "(a, 0)",
+      "(0, a)",
+      "(2a, 0)",
+      "(0, 2a)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Standard form of a parabola opening right is y² = 4ax."
+  },
+  {
+    "id": "jee_mock_1-45",
+    "subject": "Maths",
+    "topic": "Coordinate geometry - conics",
+    "question": "Which conic has the standard equation x²/a² + y²/b² = 1?",
+    "options": [
+      "Parabola",
+      "Hyperbola",
+      "Pair of lines",
+      "Ellipse"
+    ],
+    "correctAnswer": 3,
+    "explanation": "That is the standard form of an ellipse centred at the origin."
+  },
+  {
+    "id": "jee_mock_1-46",
+    "subject": "Maths",
+    "topic": "P&C",
+    "question": "Number of ways to arrange 5 distinct books on a shelf is",
+    "options": [
+      "120",
+      "25",
+      "24",
+      "60"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Arrange 5 distinct objects in 5! ways."
+  },
+  {
+    "id": "jee_mock_1-47",
+    "subject": "Maths",
+    "topic": "P&C",
+    "question": "Number of committees of 2 people chosen from 5 is",
+    "options": [
+      "25",
+      "10",
+      "20",
+      "5"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Use combinations: 5C2 = 10."
+  },
+  {
+    "id": "jee_mock_1-48",
+    "subject": "Maths",
+    "topic": "P&C",
+    "question": "How many 3-letter arrangements can be made from A, B, C, D without repetition?",
+    "options": [
+      "12",
+      "6",
+      "64",
+      "24"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Use 4P3 = 4 × 3 × 2."
+  },
+  {
+    "id": "jee_mock_1-49",
+    "subject": "Maths",
+    "topic": "Probability",
+    "question": "Probability of getting exactly one head in two fair coin tosses is",
+    "options": [
+      "3/4",
+      "1/2",
+      "1",
+      "1/4"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Favourable outcomes are HT and TH out of 4 equally likely outcomes."
+  },
+  {
+    "id": "jee_mock_1-50",
+    "subject": "Maths",
+    "topic": "Probability",
+    "question": "A card is drawn from a standard deck. Probability that it is a king is",
+    "options": [
+      "1/4",
+      "1/52",
+      "1/13",
+      "4/13"
+    ],
+    "correctAnswer": 2,
+    "explanation": "There are 4 kings in 52 cards."
+  },
+  {
+    "id": "jee_mock_1-51",
+    "subject": "Maths",
+    "topic": "Probability",
+    "question": "If P(A) = 0.6 and P(B) = 0.5 for independent events, then P(A ∩ B) is",
+    "options": [
+      "0.1",
+      "0.3",
+      "1.1",
+      "0.55"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For independent events, P(A ∩ B) = P(A)P(B)."
+  },
+  {
+    "id": "jee_mock_1-52",
+    "subject": "Maths",
+    "topic": "Complex numbers",
+    "question": "Modulus of the complex number 3 + 4i is",
+    "options": [
+      "2.65",
+      "12",
+      "5",
+      "7"
+    ],
+    "correctAnswer": 2,
+    "explanation": "For z = a + ib, |z| = √(a² + b²)."
+  },
+  {
+    "id": "jee_mock_1-53",
+    "subject": "Maths",
+    "topic": "Complex numbers",
+    "question": "The roots of z² + 1 = 0 are",
+    "options": [
+      "0 and i",
+      "i and -i",
+      "1 and -1",
+      "i and 1"
+    ],
+    "correctAnswer": 1,
+    "explanation": "z² = -1 gives the two square roots of -1."
+  },
+  {
+    "id": "jee_mock_1-54",
+    "subject": "Maths",
+    "topic": "Complex numbers",
+    "question": "The locus |z - 2| = 1 represents a",
+    "options": [
+      "line parallel to the imaginary axis.",
+      "circle with centre (0, 2) and radius 1.",
+      "circle with centre (2, 0) and radius 1.",
+      "circle with centre (2, 0) and radius 2."
+    ],
+    "correctAnswer": 2,
+    "explanation": "|z - a| = r is a circle centered at a with radius r in the Argand plane."
+  },
+  {
+    "id": "jee_mock_1-55",
+    "subject": "Maths",
+    "topic": "Vectors & 3D",
+    "question": "If a = (1, 2, 3) and b = (3, 1, 0), then a·b is",
+    "options": [
+      "6",
+      "9",
+      "4",
+      "5"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Compute the dot product component-wise."
+  },
+  {
+    "id": "jee_mock_1-56",
+    "subject": "Maths",
+    "topic": "Vectors & 3D",
+    "question": "Equation of the plane with normal vector (1, 0, 0) passing through (3, 2, 1) is",
+    "options": [
+      "z = 1",
+      "x + y + z = 6",
+      "x = 3",
+      "y = 2"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A plane normal to the x-axis keeps x constant."
+  },
+  {
+    "id": "jee_mock_1-57",
+    "subject": "Maths",
+    "topic": "Matrices & determinants",
+    "question": "The determinant of [[2, 3], [1, 4]] is",
+    "options": [
+      "5",
+      "11",
+      "-5",
+      "8"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For a 2×2 matrix, det = ad - bc."
+  },
+  {
+    "id": "jee_mock_1-58",
+    "subject": "Maths",
+    "topic": "Matrices & determinants",
+    "question": "A square matrix has an inverse only when",
+    "options": [
+      "the determinant is exactly 1.",
+      "its trace is zero.",
+      "all its entries are positive.",
+      "its determinant is non-zero."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Invertibility requires det(A) ≠ 0."
+  },
+  {
+    "id": "jee_mock_1-59",
+    "subject": "Maths",
+    "topic": "Sequences & series",
+    "question": "If the first term of an AP is 3 and common difference is 2, the 5th term is",
+    "options": [
+      "11",
+      "15",
+      "13",
+      "9"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Use an = a + (n-1)d."
+  },
+  {
+    "id": "jee_mock_1-60",
+    "subject": "Maths",
+    "topic": "Sequences & series",
+    "question": "Sum of the first 4 terms of the GP 2, 4, 8, ... is",
+    "options": [
+      "30",
+      "32",
+      "16",
+      "28"
+    ],
+    "correctAnswer": 0,
+    "explanation": "2 + 4 + 8 + 16 = 30."
+  },
+  {
+    "id": "jee_mock_1-61",
+    "subject": "Chemistry",
+    "topic": "Organic reactions & mechanisms",
+    "question": "The species most likely to act as an electrophile in an organic mechanism is",
+    "options": [
+      "a species rich in lone pairs that donates electrons.",
+      "a radical that always donates a pair of electrons.",
+      "a neutral molecule with a complete octet only.",
+      "a positively charged or electron-deficient species."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Electrophiles accept electron pairs."
+  },
+  {
+    "id": "jee_mock_1-62",
+    "subject": "Chemistry",
+    "topic": "Organic reactions & mechanisms",
+    "question": "A tertiary carbocation is usually more stable than a primary carbocation because of",
+    "options": [
+      "automatic resonance with every sigma bond.",
+      "stronger -I effect from alkyl groups.",
+      "greater hyperconjugation and inductive donation.",
+      "higher s-character at the charged carbon."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Alkyl groups stabilize carbocations through +I effect and hyperconjugation."
+  },
+  {
+    "id": "jee_mock_1-63",
+    "subject": "Chemistry",
+    "topic": "Organic reactions & mechanisms",
+    "question": "In an SN2 reaction, the nucleophile attacks",
+    "options": [
+      "after carbocation formation from either side.",
+      "from the backside in a single concerted step.",
+      "only on aromatic carbon atoms.",
+      "only after a radical intermediate appears."
+    ],
+    "correctAnswer": 1,
+    "explanation": "SN2 is a backside attack with inversion."
+  },
+  {
+    "id": "jee_mock_1-64",
+    "subject": "Chemistry",
+    "topic": "Organic reactions & mechanisms",
+    "question": "Which effect usually makes halogens deactivating yet ortho/para-directing in electrophilic substitution?",
+    "options": [
+      "Their +I effect dominates and increases the rate strongly.",
+      "They never participate in resonance.",
+      "Their -I effect dominates overall, but lone-pair resonance still directs ortho/para.",
+      "They behave exactly like alkyl groups on benzene."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Halogens donate by resonance but withdraw strongly by induction."
+  },
+  {
+    "id": "jee_mock_1-65",
+    "subject": "Chemistry",
+    "topic": "Named reactions",
+    "question": "Cannizzaro reaction is shown by aldehydes that",
+    "options": [
+      "are ketones with bulky groups.",
+      "do not have an alpha-hydrogen.",
+      "are aromatic only.",
+      "always have at least two alpha-hydrogens."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Cannizzaro requires non-enolizable aldehydes."
+  },
+  {
+    "id": "jee_mock_1-66",
+    "subject": "Chemistry",
+    "topic": "Named reactions",
+    "question": "Hoffmann bromamide reaction converts an amide into",
+    "options": [
+      "an alkene by elimination.",
+      "a primary amine with one carbon less.",
+      "a secondary amine with the same number of carbons.",
+      "an alcohol with one carbon less."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Hoffmann bromamide rearrangement shortens the carbon chain by one."
+  },
+  {
+    "id": "jee_mock_1-67",
+    "subject": "Chemistry",
+    "topic": "Named reactions",
+    "question": "Aldol condensation requires a carbonyl compound with",
+    "options": [
+      "a phenyl group only.",
+      "at least one alpha-hydrogen.",
+      "no alpha-hydrogen at all.",
+      "a halogen on the carbonyl carbon."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Enolate formation needs an alpha-hydrogen."
+  },
+  {
+    "id": "jee_mock_1-68",
+    "subject": "Chemistry",
+    "topic": "Inorganic - p block",
+    "question": "Among the hydrides of group 15, basic strength generally",
+    "options": [
+      "first increases and then becomes zero.",
+      "remains exactly constant.",
+      "increases down the group.",
+      "decreases down the group."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Lone-pair availability decreases down the group."
+  },
+  {
+    "id": "jee_mock_1-69",
+    "subject": "Chemistry",
+    "topic": "Inorganic - p block",
+    "question": "The shape of NH₃ is",
+    "options": [
+      "tetrahedral.",
+      "linear.",
+      "trigonal pyramidal.",
+      "trigonal planar."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Three bond pairs and one lone pair give trigonal pyramidal geometry."
+  },
+  {
+    "id": "jee_mock_1-70",
+    "subject": "Chemistry",
+    "topic": "Inorganic - p block",
+    "question": "Which allotrope of carbon is known for a layered structure and good electrical conduction along the layers?",
+    "options": [
+      "Graphite",
+      "Charcoal only",
+      "Diamond",
+      "Fullerene only"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Graphite has delocalized electrons across layers."
+  },
+  {
+    "id": "jee_mock_1-71",
+    "subject": "Chemistry",
+    "topic": "Inorganic - d block",
+    "question": "Transition elements often show variable oxidation states because",
+    "options": [
+      "their d orbitals are completely filled.",
+      "only the p orbitals participate in bonding.",
+      "they never lose s electrons.",
+      "the ns and (n-1)d electrons are close in energy."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Small energy gaps allow multiple oxidation states."
+  },
+  {
+    "id": "jee_mock_1-72",
+    "subject": "Chemistry",
+    "topic": "Inorganic - d block",
+    "question": "A common reason for the colour of transition-metal ions is",
+    "options": [
+      "d-d electronic transitions.",
+      "lack of unpaired electrons.",
+      "their inability to absorb visible light.",
+      "s-s electronic transitions only."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Partially filled d orbitals enable d-d transitions."
+  },
+  {
+    "id": "jee_mock_1-73",
+    "subject": "Chemistry",
+    "topic": "Inorganic - d block",
+    "question": "The highest oxidation state of manganese commonly discussed in JEE chemistry is found in",
+    "options": [
+      "MnO only.",
+      "manganese metal.",
+      "permanganate ion.",
+      "MnCl₂ only."
+    ],
+    "correctAnswer": 2,
+    "explanation": "In MnO₄⁻, manganese is in the +7 oxidation state."
+  },
+  {
+    "id": "jee_mock_1-74",
+    "subject": "Chemistry",
+    "topic": "Coordination compounds",
+    "question": "Oxidation state of cobalt in [Co(NH₃)₆]Cl₃ is",
+    "options": [
+      "+3",
+      "+6",
+      "+2",
+      "0"
+    ],
+    "correctAnswer": 0,
+    "explanation": "NH₃ is neutral and three chloride ions balance Co³⁺."
+  },
+  {
+    "id": "jee_mock_1-75",
+    "subject": "Chemistry",
+    "topic": "Coordination compounds",
+    "question": "A ligand that binds through two donor atoms is called",
+    "options": [
+      "ambidentate.",
+      "monodentate.",
+      "hexadentate only.",
+      "bidentate."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Bi means two donor sites."
+  },
+  {
+    "id": "jee_mock_1-76",
+    "subject": "Chemistry",
+    "topic": "Coordination compounds",
+    "question": "The IUPAC name of [Cu(NH₃)₄]SO₄ begins with",
+    "options": [
+      "tetraamminecopper",
+      "amminecopper sulfate tetra",
+      "tetraamminecuprate",
+      "copper tetraammine sulfate"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Name ligands first, then the metal with oxidation state if needed."
+  },
+  {
+    "id": "jee_mock_1-77",
+    "subject": "Chemistry",
+    "topic": "Coordination compounds",
+    "question": "A square-planar complex is most commonly associated with which d-electron count in JEE-level coordination chemistry?",
+    "options": [
+      "d5 high spin",
+      "d8",
+      "d0",
+      "d10"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Many d8 complexes, especially of Ni, Pd, Pt, favor square-planar geometry."
+  },
+  {
+    "id": "jee_mock_1-78",
+    "subject": "Chemistry",
+    "topic": "Electrochemistry",
+    "question": "If E°(cathode) = 1.2 V and E°(anode) = 0.5 V, E°cell is",
+    "options": [
+      "1.7 V",
+      "2.4 V",
+      "-0.7 V",
+      "0.7 V"
+    ],
+    "correctAnswer": 3,
+    "explanation": "E°cell = E°cathode - E°anode."
+  },
+  {
+    "id": "jee_mock_1-79",
+    "subject": "Chemistry",
+    "topic": "Electrochemistry",
+    "question": "Oxidation always takes place at the",
+    "options": [
+      "salt bridge only.",
+      "anode.",
+      "electrolyte surface only.",
+      "cathode."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Remember: AnOx, RedCat."
+  },
+  {
+    "id": "jee_mock_1-80",
+    "subject": "Chemistry",
+    "topic": "Electrochemistry",
+    "question": "In a galvanic cell, electrons flow through the external circuit from",
+    "options": [
+      "cathode to anode.",
+      "electrolyte to anode only.",
+      "anode to cathode.",
+      "salt bridge to cathode."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Electrons are released at the anode and consumed at the cathode."
+  },
+  {
+    "id": "jee_mock_1-81",
+    "subject": "Chemistry",
+    "topic": "Thermodynamics (Chem)",
+    "question": "For an exothermic reaction, the enthalpy change ΔH is",
+    "options": [
+      "always zero.",
+      "negative.",
+      "positive.",
+      "equal to entropy only."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Exothermic reactions release heat, so ΔH < 0."
+  },
+  {
+    "id": "jee_mock_1-82",
+    "subject": "Chemistry",
+    "topic": "Thermodynamics (Chem)",
+    "question": "Hess’s law is based on the fact that enthalpy is a",
+    "options": [
+      "colligative property.",
+      "rate law.",
+      "state function.",
+      "path function."
+    ],
+    "correctAnswer": 2,
+    "explanation": "State functions depend only on initial and final states."
+  },
+  {
+    "id": "jee_mock_1-83",
+    "subject": "Chemistry",
+    "topic": "Thermodynamics (Chem)",
+    "question": "A process is spontaneous at constant temperature and pressure when",
+    "options": [
+      "ΔS must be zero.",
+      "ΔG is negative.",
+      "ΔG is positive.",
+      "ΔH must be zero."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Spontaneity criterion at constant T and P is ΔG < 0."
+  },
+  {
+    "id": "jee_mock_1-84",
+    "subject": "Chemistry",
+    "topic": "Chemical equilibrium",
+    "question": "If more reactant is added to an equilibrium mixture, the system responds by",
+    "options": [
+      "stopping all forward and backward reactions.",
+      "always shifting to the left regardless of reaction.",
+      "shifting in the direction that consumes some of the added reactant.",
+      "changing Kc instantly because concentration changed."
+    ],
+    "correctAnswer": 2,
+    "explanation": "This is Le Chatelier’s principle."
+  },
+  {
+    "id": "jee_mock_1-85",
+    "subject": "Chemistry",
+    "topic": "Chemical equilibrium",
+    "question": "For the reaction aA + bB ⇌ cC + dD, Kc is",
+    "options": [
+      "[A]^a [B]^b / ([C]^c [D]^d)",
+      "independent of stoichiometric coefficients.",
+      "[A] + [B] / [C] + [D]",
+      "[C]^c [D]^d / ([A]^a [B]^b)"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Products appear in the numerator and reactants in the denominator."
+  },
+  {
+    "id": "jee_mock_1-86",
+    "subject": "Chemistry",
+    "topic": "Chemical equilibrium",
+    "question": "For a weak acid HA in water, Ka measures the extent of",
+    "options": [
+      "neutralization by any base automatically.",
+      "boiling of the solution.",
+      "ionization of the acid.",
+      "precipitation of the acid."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Acid dissociation constant measures ionization strength."
+  },
+  {
+    "id": "jee_mock_1-87",
+    "subject": "Chemistry",
+    "topic": "Chemical equilibrium",
+    "question": "Which setup is most helpful before solving a numerical equilibrium problem?",
+    "options": [
+      "An ICE table",
+      "A dot structure only",
+      "A galvanic cell diagram",
+      "A periodic table trend line"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Initial-Change-Equilibrium tables organize the algebra cleanly."
+  },
+  {
+    "id": "jee_mock_1-88",
+    "subject": "Chemistry",
+    "topic": "Solutions & kinetics",
+    "question": "For a first-order reaction, the unit of the rate constant is",
+    "options": [
+      "dimensionless",
+      "L mol⁻¹ s⁻¹",
+      "mol L⁻¹ s⁻¹",
+      "s⁻¹"
+    ],
+    "correctAnswer": 3,
+    "explanation": "First-order rate constants always carry time⁻¹ units."
+  },
+  {
+    "id": "jee_mock_1-89",
+    "subject": "Chemistry",
+    "topic": "Solutions & kinetics",
+    "question": "Adding a non-volatile solute to a solvent causes the boiling point to",
+    "options": [
+      "increase.",
+      "become exactly twice.",
+      "remain unchanged.",
+      "decrease."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Boiling point elevation is a colligative property."
+  },
+  {
+    "id": "jee_mock_1-90",
+    "subject": "Chemistry",
+    "topic": "Solutions & kinetics",
+    "question": "For a zero-order reaction, concentration versus time gives a",
+    "options": [
+      "straight line with negative slope.",
+      "horizontal line in every case.",
+      "straight line with positive slope.",
+      "parabola opening upward."
+    ],
+    "correctAnswer": 0,
+    "explanation": "[A] = [A]₀ - kt for zero-order kinetics."
+  }
+]

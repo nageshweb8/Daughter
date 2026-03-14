@@ -8,6 +8,8 @@ import { useAppContext } from './context/AppContext';
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const SchedulePage = lazy(() => import('./pages/SchedulePage'));
 const MocksPage = lazy(() => import('./pages/MocksPage'));
+const MockAttemptPage = lazy(() => import('./pages/MockAttemptPage'));
+const MockReviewPage = lazy(() => import('./pages/MockReviewPage'));
 const TopicsPage = lazy(() => import('./pages/TopicsPage'));
 const InsightsPage = lazy(() => import('./pages/InsightsPage'));
 
@@ -42,6 +44,14 @@ const App = () => {
             <Route
               path="/mocks"
               element={<MocksPage />}
+            />
+            <Route
+              path="/mocks/:mockId/take"
+              element={<MockAttemptPage />}
+            />
+            <Route
+              path="/mocks/:mockId/review"
+              element={<MockReviewPage />}
             />
             <Route
               path="/topics"

@@ -1,6 +1,8 @@
 import { CheckCircle2, Clock3, PencilLine, PlayCircle, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../context/AppContext';
+import { hasTopicResource } from '../data/topicResources';
+import TopicStudyGuide from './TopicStudyGuide';
 
 const subjectPalette = {
   Physics: { bg: 'rgba(59,130,246,0.12)', fg: '#1d4ed8', border: 'rgba(59,130,246,0.18)' },
@@ -21,6 +23,8 @@ const SlotCard = ({ dayId, slot, compact = false, showNotes = false }) => {
   const palette = subjectPalette[slot.subject] || subjectPalette.Physics;
   const stateCopy = slotCopy[slot.status];
   const ActionIcon = stateCopy.Icon;
+  const [showGuide, setShowGuide] = useState(false);
+  const resourceAvailable = hasTopicResource(slot.topic, slot.subject);
 
   useEffect(() => {
     if (previousStatus.current !== 'Done' && slot.status === 'Done') {
@@ -60,6 +64,15 @@ const SlotCard = ({ dayId, slot, compact = false, showNotes = false }) => {
           <h3 className={`mt-3 text-lg text-slate-800 ${slot.status === 'Done' ? 'line-through decoration-emerald-500/70' : ''}`}>
             {slot.topic}
           </h3>
+          {resourceAvailable ? (
+            <button
+              className="mt-2 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+              onClick={() => setShowGuide((current) => !current)}
+              type="button"
+            >
+              Study guide →
+            </button>
+          ) : null}
         </div>
 
         <div
@@ -83,6 +96,13 @@ const SlotCard = ({ dayId, slot, compact = false, showNotes = false }) => {
           {slot.period}
         </span>
       </div>
+
+      {showGuide ? (
+        <TopicStudyGuide
+          subject={slot.subject}
+          topicName={slot.topic}
+        />
+      ) : null}
 
       {showNotes ? (
         <label className="block">
